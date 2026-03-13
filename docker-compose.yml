@@ -1,0 +1,22 @@
+name: miniappify
+services:
+  app:
+    build: .
+    restart: always
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.miniappify.rule=Host(`miniappify.vn`)"
+      - "traefik.http.routers.miniappify.entrypoints=web"
+      - "traefik.http.services.miniappify.loadbalancer.server.port=3000"
+    networks:
+      my_custom_network:
+        ipv4_address: ${MINIAPPIFY_APP_IP:-10.0.189.10}
+
+networks:
+  my_custom_network:
+    external: true
